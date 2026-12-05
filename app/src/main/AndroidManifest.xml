@@ -5,7 +5,7 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application android:label="ScreenCheck" android:theme="@android:style/Theme.Material.Light">
-        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713" />
+        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-9364958832360252~3279486482" />
 
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>

@@ -2,19 +2,19 @@ plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android' }
 
 android {
     namespace 'com.omega.screencheck'
-    compileSdk 33
+    compileSdk 34
 
     defaultConfig {
         applicationId 'com.omega.screencheck'
         minSdk 24
-        targetSdk 30
+        targetSdk 34
         versionCode 1
         versionName '1.0'
 
         // Screenshot and test builds hide the banner so no test ad lands in a store image.
         buildConfigField "boolean", "NO_ADS", (System.getenv("NO_ADS") == "1").toString()
-        buildConfigField "String", "AD_BANNER_UNIT", "\"" + (System.getenv("AD_BANNER_UNIT") ?: "").with { it.isEmpty() ? "ca-app-pub-3940256099942544/6300978111" : it } + "\""
-        buildConfigField "String", "REWARDED_UNIT", "\"" + (System.getenv("REWARDED_UNIT") ?: "").with { it.isEmpty() ? "ca-app-pub-3940256099942544/5224354917" : it } + "\""
+        buildConfigField "String", "AD_BANNER_UNIT", "\"" + (System.getenv("AD_BANNER_UNIT") ?: "").with { it.isEmpty() ? "ca-app-pub-9364958832360252/7027159800" : it } + "\""
+        buildConfigField "String", "REWARDED_UNIT", "\"" + (System.getenv("REWARDED_UNIT") ?: "").with { it.isEmpty() ? "ca-app-pub-9364958832360252/7115448850" : it } + "\""
         buildConfigField "String", "UPDATE_MANIFEST", "\"" + (System.getenv("UPDATE_MANIFEST") ?: "https://omegalampo7-ops.github.io/screencheck/version.json") + "\""
     }
 
@@ -34,12 +34,13 @@ android {
         debug { }
         release {
             minifyEnabled false
-            signingConfigs.findByName("release")?.let { signingConfig = it }
+            def rel = signingConfigs.findByName("release")
+            if (rel != null) signingConfig = rel
         }
     }
 
-    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
-    kotlinOptions { jvmTarget = '1.8' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
     buildFeatures { buildConfig true }
 }
 
