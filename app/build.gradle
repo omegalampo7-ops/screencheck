@@ -1,0 +1,49 @@
+plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android' }
+
+android {
+    namespace 'com.omega.screencheck'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId 'com.omega.screencheck'
+        minSdk 24
+        targetSdk 30
+        versionCode 1
+        versionName '1.0'
+
+        // Screenshot and test builds hide the banner so no test ad lands in a store image.
+        buildConfigField "boolean", "NO_ADS", (System.getenv("NO_ADS") == "1").toString()
+        buildConfigField "String", "AD_BANNER_UNIT", "\"" + (System.getenv("AD_BANNER_UNIT") ?: "").with { it.isEmpty() ? "ca-app-pub-3940256099942544/6300978111" : it } + "\""
+        buildConfigField "String", "REWARDED_UNIT", "\"" + (System.getenv("REWARDED_UNIT") ?: "").with { it.isEmpty() ? "ca-app-pub-3940256099942544/5224354917" : it } + "\""
+        buildConfigField "String", "UPDATE_MANIFEST", "\"" + (System.getenv("UPDATE_MANIFEST") ?: "https://omegalampo7-ops.github.io/screencheck/version.json") + "\""
+    }
+
+    signingConfigs {
+        // Only when CI hands us the release key; a plain local build stays unsigned.
+        if (System.getenv("RELEASE_KEYSTORE") != null) {
+            release {
+                storeFile file(System.getenv("RELEASE_KEYSTORE"))
+                storePassword System.getenv("RELEASE_STORE_PASSWORD")
+                keyAlias System.getenv("RELEASE_KEY_ALIAS") ?: "screencheck"
+                keyPassword System.getenv("RELEASE_STORE_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        debug { }
+        release {
+            minifyEnabled false
+            signingConfigs.findByName("release")?.let { signingConfig = it }
+        }
+    }
+
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    kotlinOptions { jvmTarget = '1.8' }
+    buildFeatures { buildConfig true }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.10.1'
+    implementation 'com.google.android.gms:play-services-ads:22.6.0'
+}
